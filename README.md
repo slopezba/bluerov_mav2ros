@@ -1,17 +1,4 @@
 # Bluerov Mav2ros
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/slopezb/bluerov_mav2ros.git
-git branch -M main
-git push -uf origin main
-```
-
 ## Description
 Bridge between MAVlink to ROS2 adapted from https://github.com/bvibhav/bluerov2_interface/tree/master and originally adapted from https://github.com/patrickelectric/bluerov_ros_playground. 
 
@@ -33,10 +20,13 @@ This bridge was adapted for stonfish simulator CIRTESU package and real deployme
 Other packages can be found in:
 Cirtesu_stonefish: https://gitlab.com/slopezb/cirtesu_stonefish.git
 Bluerov2_cirtesu_core: https://gitlab.com/slopezb/bluerov2_cirtesu_core.git
+
 ### Arming the robot
-ros2 service call /bluerov/arm std_srvs/srv/SetBool data:\ true\ 
+`$ros2 service call /bluerov/arm std_srvs/srv/SetBool data:\ true\ `
+
 ### Select the flight mode
-ros2 service call /bluerov/setmode bluerov_mav2ros/srv/SetMode "{data: 'manual'}"
+`$ros2 service call /bluerov/setmode bluerov_mav2ros/srv/SetMode "{data: 'manual'}`
+
 Posible modes:
 -manual
 -stabilize
@@ -44,8 +34,9 @@ Posible modes:
 -poshold
 -circle
 -guided
+
 ### Send rc_channels
-ros2 topic pub -r 1 /bluerov/set_rc_channels std_msgs/msg/UInt16MultiArray "{layout: {dim: [], data_offset: 0}, data: [1300, 1500, 1500, 1500, 1500, 1500, 1500, 1500]}"
+`$ros2 topic pub -r 1 /bluerov/set_rc_channels std_msgs/msg/UInt16MultiArray "{layout: {dim: [], data_offset: 0}, data: [1300, 1500, 1500, 1500, 1500, 1500, 1500, 1500]}"`
 
 Important to enable MAVlink fordwarding at the host name: localhost:14445 (qground -> application setings -> MAVlink ->Ground station)
 ### Moving the robot

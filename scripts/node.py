@@ -8,11 +8,11 @@ from include.bridge import Bridge
 
 class Bluerov2(Node, Bridge):
     def __init__(self):
-        Node.__init__(self, node_name="bluerov2_interface", namespace="bluerov2")
+        Node.__init__(self, node_name="bluerov2_mav2ros", namespace="bluerov")
         Bridge.__init__(self, device="udp:127.0.0.1:14445", baudrate=115200)
 
         # Suscripción al tópico set_pwm
-        self.create_subscription(UInt16MultiArray, "set_pwm", self._pwm_callback, 1)
+        self.create_subscription(UInt16MultiArray, "set_rc_channels", self._pwm_callback, 1)
 
         # Creación de servicios
         self.create_service(SetBool, "arm", self._service_arm)
@@ -38,9 +38,8 @@ class Bluerov2(Node, Bridge):
 
     def _service_setmode(self, request, response):
         # Código para el servicio de modo
-        self.set_mode(request.mode)
+        self.set_mode(request.data)
         response.success = True
-        response.message = f"Mode set to {request.mode}"
         return response
 
 def main(args=None):

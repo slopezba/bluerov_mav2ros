@@ -6,8 +6,8 @@ def generate_launch_description():
         Node(
             package='bluerov_mav2ros',
             executable='node.py',
-            name='bluerov2_node',
-            namespace='bluerov2',
+            name='bluerov_mav2ros',
+            namespace='bluerov',
             output='screen'
         )
     ])

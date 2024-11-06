@@ -37,14 +37,14 @@ ament_python_install_package(include)
 # Install Python executables
 install(PROGRAMS
   scripts/node.py
+  scripts/cmd_vel_map.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
 # Instalar cualquier otro paquete o archivos necesarios
-install(DIRECTORY
-  include/
-  DESTINATION lib/${PROJECT_NAME}/include
-)
+
+install(DIRECTORY include
+        DESTINATION include)
 
 # Install launch files.
 install(DIRECTORY

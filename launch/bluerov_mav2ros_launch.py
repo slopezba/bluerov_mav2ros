@@ -9,6 +9,13 @@ def generate_launch_description():
             name='bluerov_mav2ros',
             namespace='bluerov',
             output='screen'
+        ),
+        Node(
+            package='bluerov_mav2ros',
+            executable='cmd_vel_map.py',
+            name='cmd_vel_map',
+            namespace='bluerov',
+            output='screen'
         )
     ])
 

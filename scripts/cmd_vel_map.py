@@ -10,10 +10,10 @@ class CmdVelMapper(Node):
         super().__init__('cmd_vel_mapper')
         
         # Inicializa el publisher para el tópico de canales RC
-        self.publisher_ = self.create_publisher(UInt16MultiArray, '/bluerov/set_rc_channels', 10)
+        self.publisher_ = self.create_publisher(UInt16MultiArray, '/bluerov/set_rc_channels', 1)
         
         # Suscriptor para el tópico de velocidad
-        self.subscription = self.create_subscription(Twist, '/bluerov/cmd_vel', self.cmd_vel_callback, 10)
+        self.subscription = self.create_subscription(Twist, '/bluerov/cmd_vel', self.cmd_vel_callback, 1)
         
         # Tabla de velocidades PWM
         self.velocities = self.generate_pwm_table()
